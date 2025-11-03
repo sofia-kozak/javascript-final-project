@@ -27,4 +27,37 @@ function addPair() {
     pairInput.value = '';
     renderList();
 }
+function renderList() {
+    pairList.innerHTML = '';
+    pairs.forEach((p, i) => {
+        const li = document.createElement('li');
+        li.textContent = `${p.name}=${p.value}`;
+        li.dataset.pair = `${p.name}=${p.value}`;
+        li.addEventListener('click', (e) => toggleSelect(e, li));
+        pairList.appendChild(li);
+    });
+}
 
+function toggleSelect(e, li) {
+    if (e.ctrlKey || e.metaKey) {
+        li.classList.toggle('selected');
+    } else {
+        document.querySelectorAll('#pairList li').forEach(el => el.classList.remove('selected'));
+        li.classList.add('selected');
+    }
+}
+
+function sortBy(field) {
+    pairs.sort((a, b) => a[field].localeCompare(b[field]));
+    renderList();
+}
+
+function deleteSelected() {
+    const selectedPairs = Array.from(document.querySelectorAll('#pairList li.selected'))
+        .map(li => li.dataset.pair);
+    for (let i = pairs.length - 1; i >= 0; i--) {
+        const currentPair = `${pairs[i].name}=${pairs[i].value}`;
+        if (selectedPairs.includes(currentPair)) pairs.splice(i, 1);
+    }
+    renderList();
+}
