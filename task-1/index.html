@@ -13,16 +13,20 @@
     <h2>Test</h2>
 
     <label for="pairInput">Name/Value Pair</label>
-    <input type="text" id="pairInput" placeholder="Name=Value">
-    <button id="addBtn">Add</button>
+    <div class="input-row">
+        <input type="text" id="pairInput" placeholder="Name=Value">
+        <button id="addBtn">Add</button>
+    </div>
 
     <label for="pairList">Name/Value Pair List</label>
-    <ul id="pairList"></ul>
+    <div class="list-section">
+        <ul id="pairList"></ul>
 
-    <div class="buttons">
-        <button id="sortByName">Sort by Name</button>
-        <button id="sortByValue">Sort by Value</button>
-        <button id="deleteBtn">Delete</button>
+        <div class="buttons">
+            <button id="sortByName">Sort by Name</button>
+            <button id="sortByValue">Sort by Value</button>
+            <button id="deleteBtn">Delete</button>
+        </div>
     </div>
 </div>
 <script src="main.js"></script>
