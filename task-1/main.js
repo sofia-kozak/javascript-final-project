@@ -44,7 +44,7 @@ function renderList() {
 
 // Toggles the selection of a list item when clicked
 function toggleSelect(li) {
-    li.classList.toggle('selected'); // тепер кожен клік просто перемикає стан
+    li.classList.toggle('selected');
 }
 
 // Sorts the pairs array by either 'name' or 'value'
