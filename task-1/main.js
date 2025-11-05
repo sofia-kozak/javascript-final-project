@@ -33,18 +33,13 @@ function renderList() {
         const li = document.createElement('li');
         li.textContent = `${p.name}=${p.value}`;
         li.dataset.pair = `${p.name}=${p.value}`;
-        li.addEventListener('click', (e) => toggleSelect(e, li));
+        li.addEventListener('click', () => toggleSelect(li));
         pairList.appendChild(li);
     });
 }
 
-function toggleSelect(e, li) {
-    if (e.ctrlKey || e.metaKey) {
-        li.classList.toggle('selected');
-    } else {
-        document.querySelectorAll('#pairList li').forEach(el => el.classList.remove('selected'));
-        li.classList.add('selected');
-    }
+function toggleSelect(li) {
+    li.classList.toggle('selected'); // тепер кожен клік просто перемикає стан
 }
 
 function sortBy(field) {
