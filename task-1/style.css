@@ -1,0 +1,248 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #618abb;
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.container {
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    padding: 2rem;
+    border-radius: 5px;
+    width: 60%;
+    height: 80%;
+}
+label{
+    margin-top: 10px;
+    color: #7b8c98;
+    font-size: 14px;
+    font-weight: 500;
+}
+h2 {
+    font-size: 36px;
+    margin-top: 15px;
+}
+.input-row {
+    display: flex;
+    gap: 35px;
+    align-items: flex-start;
+}
+input[type="text"] {
+    width: 600px;
+    padding: 5px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ececed;
+}
+::placeholder{
+    color: black;
+    font-size: 16px;
+}
+
+input:focus::placeholder {
+    opacity: 0;
+}
+.list-section {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 63px;
+    margin-top: 0;
+    height: 90%;
+}
+#pairList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 570px;
+    min-height: 80%;
+    border: 1px solid #ececed;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+li {
+    padding: 8px;
+    border: 1px solid #eaebec;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+li:hover {
+    background: #f0f0f0;
+}
+
+li.selected {
+    background: #608dba;
+    color: white;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 0;
+}
+button{
+    border: 1px solid rgba(76, 75, 75, 0.96);
+    padding: 5px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    background: linear-gradient(to bottom, white, #d6d6d6);
+}
+#deleteBtn{
+    margin-top: 5px;
+}
+button:hover {
+    background:  linear-gradient(to bottom, rgba(255, 255, 255, 0.76), rgba(214, 214, 214, 0.29)); ;
+}
+
+/* Tablet view */
+@media screen and (min-width: 768px) and (max-width: 1279px){
+    body {
+        background: #618abb;
+        justify-content: center;
+        align-items: flex-start;
+        height: auto;
+    }
+
+    .container {
+        width: 85%;
+        height: auto;
+        padding: 1.5rem;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    label {
+        font-size: 13px;
+    }
+
+    .input-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    #addBtn{
+        width: 40%;
+    }
+    input[type="text"] {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .list-section {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 20px;
+        height: auto;
+    }
+
+    #pairList {
+        width: 100%;
+        min-height: 250px;
+    }
+
+    .buttons {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 6px 20px;
+    }
+
+    #deleteBtn {
+        margin-top: 0;
+    }
+}
+
+/* Mobile view */
+@media (max-width: 767px) {
+    body {
+        background: #618abb;
+        justify-content: center;
+        align-items: flex-start;
+        height: auto;
+    }
+
+    .container {
+        width: 95%;
+        padding: 1rem;
+        height: auto;
+    }
+
+    h2 {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    label {
+        font-size: 12px;
+        display: block;
+        text-align: left;
+        margin-top: 8px;
+    }
+
+    .input-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        font-size: 14px;
+        padding: 6px;
+    }
+
+    #addBtn {
+        width: 100%;
+        padding: 8px 0;
+        font-size: 14px;
+    }
+
+    .list-section {
+        height: auto;
+        flex-direction: column;
+    }
+
+    #pairList {
+        width: 100%;
+        min-height: 220px;
+    }
+
+    .buttons {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px 0;
+    }
+
+    #deleteBtn {
+        margin-top: 0;
+    }
+}
