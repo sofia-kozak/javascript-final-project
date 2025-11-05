@@ -36,6 +36,7 @@ function renderList() {
         const li = document.createElement('li');
         li.textContent = `${p.name}=${p.value}`;
         li.dataset.pair = `${p.name}=${p.value}`;
+        li.title = `${p.name}=${p.value}`;
         li.addEventListener('click', () => toggleSelect(li));
         pairList.appendChild(li);
     });
