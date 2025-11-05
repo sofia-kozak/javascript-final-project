@@ -72,6 +72,9 @@ li {
     border: 1px solid #eaebec;
     cursor: pointer;
     transition: background 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 li:last-child {
@@ -80,6 +83,11 @@ li:last-child {
 
 li:hover {
     background: #f0f0f0;
+}
+li[title] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 li.selected {
