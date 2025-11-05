@@ -15,6 +15,7 @@ pairInput.addEventListener('keypress', e => {
     if (e.key === 'Enter') addPair();
 });
 
+// Adds a new Name=Value pair to the list
 function addPair() {
     const text = pairInput.value.trim();
     const match = text.match(/^([a-zA-Z0-9]+)\s*=\s*([a-zA-Z0-9]+)$/);
@@ -27,6 +28,8 @@ function addPair() {
     pairInput.value = '';
     renderList();
 }
+
+// Builds the visual list (ul/li) from the pairs array
 function renderList() {
     pairList.innerHTML = '';
     pairs.forEach((p, i) => {
@@ -38,15 +41,18 @@ function renderList() {
     });
 }
 
+// Toggles the selection of a list item when clicked
 function toggleSelect(li) {
     li.classList.toggle('selected'); // тепер кожен клік просто перемикає стан
 }
 
+// Sorts the pairs array by either 'name' or 'value'
 function sortBy(field) {
     pairs.sort((a, b) => a[field].localeCompare(b[field]));
     renderList();
 }
 
+// Deletes all selected pairs from the list
 function deleteSelected() {
     const selectedPairs = Array.from(document.querySelectorAll('#pairList li.selected'))
         .map(li => li.dataset.pair);
