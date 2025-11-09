@@ -8,7 +8,7 @@ fetch('https://jsonplaceholder.typicode.com/users')
         userDiv.innerHTML =`
           <p>ID:${user.id}</p>
           <p>Name: ${user.name}</p>
-          <a class="btn" href="user-details.html?id=${user.id}">View Details</a>`;
+          <a class="btn" href="/task-2/user-details/user-details.html?id=${user.id}">View Details</a>`;
         container.appendChild(userDiv)
     });
 });
